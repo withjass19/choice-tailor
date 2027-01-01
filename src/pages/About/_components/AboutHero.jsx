@@ -34,7 +34,7 @@ export default function AboutHero() {
             CHOICE TAILOR
           </span>
 
-          <h1 className="mt-6 font-serif text-5xl font-bold leading-tight lg:text-6xl">
+          <h1 className="mt-6 font-serif text-4xl font-bold leading-tight lg:text-5xl">
             Tailored with Precision.
             <br />
 
