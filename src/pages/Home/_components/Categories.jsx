@@ -17,7 +17,7 @@ export default function Categories({ categories = [], loading = false }) {
         </div>
       </div>
 
-      <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-8">
+      <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-4 xl:grid-cols-8">
         {loading ? (
           Array.from({ length: 8 }).map((_, index) => (
             <div

@@ -1,8 +1,25 @@
 import { useState } from "react";
 import { Heart, Minus, Plus, ShoppingCart } from "lucide-react";
+import { useCart } from "@/hooks/useCart";
+import { toast } from "sonner";
 
 export default function ProductInfo({ product }) {
   const [quantity, setQuantity] = useState(1);
+  const { addToCart } = useCart();
+
+  const handleAddToCart = (event) => {
+    event.stopPropagation();
+
+    addToCart({
+      id: product?.id,
+      product_name: product?.product_name,
+      category: product?.category,
+      price: product?.price,
+      images: product?.images,
+    });
+
+    toast.success("Added to cart");
+  };
 
   return (
     <div>
@@ -15,8 +32,12 @@ export default function ProductInfo({ product }) {
       </h1>
 
       <div className="mt-6 flex gap-8">
-        <span>✓ {product?.measurement_required ? "Custom Fit" : "Standard Size"}</span>
-        <span>✓ {product?.allow_custom_notes ? "Made to Order" : "Ready Product"}</span>
+        <span>
+          ✓ {product?.measurement_required ? "Custom Fit" : "Standard Size"}
+        </span>
+        <span>
+          ✓ {product?.allow_custom_notes ? "Made to Order" : "Ready Product"}
+        </span>
       </div>
 
       <h2 className="mt-6 text-5xl font-bold">
@@ -58,7 +79,10 @@ export default function ProductInfo({ product }) {
       </div>
 
       <div className="mt-8 grid grid-cols-2 gap-4">
-        <button className="flex justify-center gap-2 rounded-lg bg-[#b89b3c] py-4 text-white">
+        <button
+          className="flex justify-center gap-2 rounded-lg bg-[#b89b3c] py-4 text-white"
+          onClick={handleAddToCart}
+        >
           <ShoppingCart />
           Add to Cart
         </button>
