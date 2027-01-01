@@ -1,7 +1,9 @@
+import { useState } from "react";
 import {
   Mail,
   Lock,
   Eye,
+  EyeOff,
   User,
   Phone,
   ArrowRight,
@@ -22,6 +24,8 @@ import { useNavigate } from "react-router-dom";
 export default function Registeration() {
   const { registerUser } = useAuth();
   const navigate = useNavigate();
+  const showPassword = useState(false);
+  const showConfirmPassword = useState(false);
 
   const {
     register,
@@ -179,8 +183,8 @@ export default function Registeration() {
               <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
                 <FormInput
                   icon={<Lock size={17} />}
-                  rightIcon={<Eye size={17} />}
-                  type="password"
+                  rightIcon={showPassword ? <Eye size={17} /> : <EyeOff size={17} />}
+                  type={showPassword ? "text" : "password"}
                   placeholder="Create password"
                   register={register("password")}
                   error={errors.password?.message}
@@ -188,8 +192,8 @@ export default function Registeration() {
 
                 <FormInput
                   icon={<Lock size={17} />}
-                  rightIcon={<Eye size={17} />}
-                  type="password"
+                  rightIcon={showConfirmPassword ? <Eye size={17} /> : <EyeOff size={17} />}
+                  type={showConfirmPassword ? "text" : "password"}
                   placeholder="Confirm password"
                   register={register("confirmPassword")}
                   error={errors.confirmPassword?.message}

@@ -1,7 +1,9 @@
+import { useState } from "react";
 import {
   Mail,
   Lock,
   Eye,
+  EyeOff,
   User,
   ArrowRight,
   ShieldCheck,
@@ -23,6 +25,7 @@ import { useAuth } from "@/hooks/useAuth";
 export default function LoginPage() {
   const navigate = useNavigate();
   const { loginUser, getProfile } = useAuth();
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -194,12 +197,22 @@ export default function LoginPage() {
                 >
                   <Lock size={18} />
                   <input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     placeholder="Enter your password"
                     {...register("password")}
                     className="w-full bg-transparent text-sm outline-none"
+                    id="pswd"
                   />
-                  <Eye size={18} />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? (
+                      <Eye size={18} className="text-gray-500" />
+                    ) : (
+                      <EyeOff size={18} className="text-gray-500" />
+                    )}
+                  </button>
                 </div>
 
                 {errors.password && (
