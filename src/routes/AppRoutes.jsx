@@ -5,6 +5,7 @@ import MainLayout from "@/layouts/MainLayout";
 import AdminLayout from "@/layouts/AdminLayout";
 import ProtectedRoute from "@/routes/ProtectedRoute";
 import AdminRoute from "@/routes/AdminRoute";
+import TrackOrder from "@/pages/TrackOrder/TrackOrder";
 
 const Home = lazy(() => import("@/pages/Home/Home"));
 const Shop = lazy(() => import("@/pages/Shop/Shop"));
@@ -38,6 +39,7 @@ export default function AppRoutes() {
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/about" element={<About />} />
+          <Route path="/track-order" element={<TrackOrder/>} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/product/:id" element={<ProductDetails />} />
           <Route path="/measurement-guide" element={<MeasurementGuide />} />
